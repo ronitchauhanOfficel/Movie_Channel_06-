@@ -1,0 +1,27 @@
+Python -telegram-bot
+from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
+
+MOVIES = {
+    "inception": "https://t.me/Movie_Channel_06_bot/inception.mp4",
+    "kgf": "https://t.me/Movie_Channel_06_bot/kgf.mp4",
+    "avengers": "https://t.me/Movie_Channel_06_bot/avengers.mp4"
+}
+
+def start(update, context):
+    update.message.reply_text("Hi! Send me any movie name and I'll give you the link.")
+
+def movie_link(update, context):
+    name = update.message.text.lower()
+    if name in MOVIES:
+        update.message.reply_text(f"Here is your link: {MOVIES[name]}")
+    else:
+        update.message.reply_text("Sorry, movie not found in my database!")
+
+updater = Updater("8400559379:AAH5BWNo-pdrj0Uc2dpj4vF_bzKPT4JdEe0", use_context=True)
+dp = updater.dispatcher
+dp.add_handler(CommandHandler("start", start))
+dp.add_handler(MessageHandler(Filters.text, movie_link))
+
+updater.start_polling()
+updater.idle() 
+
